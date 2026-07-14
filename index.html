@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>TOXIMODFF | Premium Panel Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #020210;
+            --card: #0a0a18;
+            --border: #2a2a4a;
+            --red: #ff0040;
+            --green: #00ff88;
+            --blue: #00aaff;
+            --gold: #ffd700;
+            --text: #f0f0ff;
+            --muted: #aaa;
+            --wa-color: #25D366;
+            --tg-color: #0088cc;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* LOADER - সিম্পল */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s;
+        }
+        #loader.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-content {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px 40px;
+            border-radius: 20px;
+            border: 2px solid var(--green);
+            box-shadow: 0 0 60px rgba(0, 255, 136, 0.3);
+        }
+        .logo-loader {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--green);
+            text-shadow: 0 0 30px var(--green);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+        .loader-ring {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 255, 136, 0.2);
+            border-top: 3px solid var(--green);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .loader-text {
+            color: var(--green);
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-family: 'Orbitron', sans-serif;
+            opacity: 0.7;
+        }
+
+        /* HEADER */
+        header {
+            padding: 10px 16px;
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            background: rgba(10, 10, 24, 0.95);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--red);
+            object-fit: cover;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--red);
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px var(--red);
+        }
+        .logo .gold { color: var(--gold); }
+        .tagline {
+            color: var(--gold);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .balance-badge-nav {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+            white-space: nowrap;
+        }
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 4px;
+        }
+        .menu-btn:hover { color: var(--red); }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: absolute;
+            top: 62px;
+            right: 12px;
+            width: 200px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transform-origin: top right;
+            transform: scale(0.92);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.95);
+            background: rgba(10, 12, 18, 0.96);
+            backdrop-filter: blur(20px);
+            z-index: 200;
+        }
+        .dropdown.active {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        .dropdown-item {
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            color: var(--muted);
+        }
+        .dropdown-item:hover {
+            background: rgba(255, 0, 64, 0.06);
+            color: var(--red);
+            padding-left: 24px;
+        }
+        .dropdown-item.logout-item {
+            color: var(--red);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .dropdown-item.logout-item:hover { background: rgba(255, 0, 64, 0.1); }
+
+        /* PAGE CONTENT */
+        .page-content {
+            display: none;
+            padding: 16px 12px 70px 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
+        }
+        .page-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+        .page-title .red { color: var(--red); }
+        .page-title .gold { color: var(--gold); }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            min-width: 160px;
+            max-width: 280px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 8px 14px 8px 36px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 12px;
+            height: 36px;
+        }
+        .search-container input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.1);
+        }
+        .search-container i.fa-search {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 12px;
+        }
+        .search-loader {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--red);
+            display: none;
+            animation: spin 1s linear infinite;
+            font-size: 12px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media(min-width:600px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+        @media(min-width:992px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+        .card {
+            background: linear-gradient(145deg, var(--card), #05050f);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--red);
+            box-shadow: 0 15px 40px rgba(255, 0, 64, 0.2);
+        }
+        .card-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: var(--gold);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 8px;
+            font-weight: 900;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+        .card-top {
+            padding: 6px 10px;
+            background: #111;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 50%;
+            background: #000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .card-body { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; }
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            min-height: 28px;
+            line-height: 1.3;
+            color: white;
+        }
+        .tags {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            margin: 3px 0 6px;
+        }
+        .tag {
+            background: rgba(255, 0, 64, 0.12);
+            border: 1px solid rgba(255, 0, 64, 0.2);
+            color: #ff6688;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 7px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .price {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--green);
+            margin: 4px 0 8px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+        .price .stock-badge {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+        .card-btns { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+        .btn-card {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: transparent;
+        }
+        .btn-info { border-color: var(--gold); color: var(--gold); }
+        .btn-info:hover { background: var(--gold); color: #000; }
+        .btn-download { border-color: var(--blue); color: var(--blue); }
+        .btn-download:hover { background: var(--blue); color: white; }
+        .btn-buy {
+            background: linear-gradient(135deg, var(--green), #00cc66);
+            color: #000;
+            border: none;
+        }
+        .btn-buy:hover { transform: scale(1.03); }
+        .btn-buy.login-needed {
+            background: linear-gradient(135deg, var(--gold), #ffaa00);
+        }
+        .btn-row { display: flex; gap: 5px; }
+
+        .plan-select {
+            width: 100%;
+            padding: 4px 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 0, 64, 0.15);
+            border-radius: 5px;
+            color: white;
+            font-size: 10px;
+            margin: 4px 0 8px;
+            outline: none;
+            height: 30px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .plan-select:focus { border-color: var(--red); }
+
+        /* ADD MONEY */
+        .payment-settings-card {
+            padding: 24px 20px;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+            border-radius: 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+        .payment-settings-card .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .payment-settings-card .section-sub {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 16px;
+        }
+        .bkash-number-box {
+            background: rgba(226, 19, 110, 0.06);
+            border: 2px solid #e2136e;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 12px 0 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .bkash-number-box:hover {
+            background: rgba(226, 19, 110, 0.10);
+            transform: scale(1.01);
+        }
+        .bkash-number-box .num {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .bkash-number-box .num span { color: #e2136e; }
+        .bkash-number-box i { color: #e2136e; font-size: 16px; }
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px 0 16px;
+        }
+        .payment-method-btn {
+            padding: 10px 6px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.04);
+            background: rgba(0, 0, 0, 0.25);
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .payment-method-btn.active {
+            border-color: #e2136e;
+            background: rgba(226, 19, 110, 0.08);
+            color: white;
+        }
+        .payment-method-btn:hover {
+            border-color: rgba(255, 255, 255, 0.10);
+            color: white;
+        }
+        .payment-method-btn .icon-bkash { font-size: 16px; color: #e2136e; }
+        .payment-method-btn .icon-binance { font-size: 15px; color: #f3ba2f; }
+        .pending-status-box {
+            background: rgba(255, 184, 0, 0.04);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .pending-status-box i {
+            font-size: 16px;
+            animation: pulseWarning 1.8s ease-in-out infinite;
+        }
+        @keyframes pulseWarning {
+            0%,100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .input-group { margin-bottom: 12px; width: 100%; }
+        .input-group input {
+            width: 100%;
+            padding: 0 14px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 12px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .input-group input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.1);
+        }
+        .btn-bkash {
+            background: #e2136e;
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .btn-bkash:hover {
+            background: #c0105e;
+            box-shadow: 0 0 30px rgba(226, 19, 110, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* PROFILE */
+        .profile-card {
+            padding: 6px 0;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+        .profile-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .profile-stat:last-child { border-bottom: none; }
+        .profile-stat .label {
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+        }
+        .profile-stat .value {
+            font-weight: 700;
+            color: white;
+            font-size: 12px;
+        }
+        .profile-stat .value.green { color: var(--green); }
+        .profile-stat .value.cyan { color: var(--blue); }
+
+        /* HISTORY */
+        .history-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .history-card {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-left: 3px solid var(--red);
+            border-radius: 12px;
+            background: rgba(10, 12, 18, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-left-width: 3px;
+        }
+        .hist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .hist-details h4 {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .hist-details p {
+            font-size: 9px;
+            color: var(--muted);
+        }
+        .hist-price {
+            color: var(--green);
+            font-weight: 800;
+            font-size: 13px;
+            background: rgba(0, 255, 136, 0.06);
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        .key-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .key-text {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+            word-break: break-all;
+        }
+        .btn-copy {
+            padding: 3px 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--green);
+            color: var(--green);
+            border-radius: 5px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .btn-copy:hover { background: var(--green); color: #000; }
+
+        /* === LOGIN MODAL === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--card);
+            border: 2px solid var(--red);
+            border-radius: 16px;
+            max-width: 380px;
+            width: 100%;
+            padding: 20px;
+            animation: scaleIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 10px;
+        }
+        .modal-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--red);
+            font-size: 15px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: var(--red); }
+
+        /* LOGIN MODAL */
+        .login-modal .modal {
+            max-width: 420px;
+            border-color: var(--blue);
+            background: rgba(10, 12, 18, 0.98);
+        }
+        .login-modal .modal h2 {
+            color: white;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 5px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .login-modal .modal h2 span { color: var(--red); }
+        .login-modal .modal .sub-text {
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .login-modal .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+            font-family: 'Hind Siliguri', sans-serif;
+            height: 46px;
+        }
+        .login-modal .form-input:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.15);
+        }
+        .login-modal .btn-login-primary {
+            background: linear-gradient(135deg, var(--red), #cc0030);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .login-modal .btn-login-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.3);
+        }
+        .login-modal .btn-google {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .login-modal .btn-google:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--red);
+        }
+        .login-modal .btn-google img {
+            width: 20px;
+            height: 20px;
+        }
+        .login-modal .auth-toggle {
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .login-modal .auth-toggle span {
+            color: var(--red);
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .login-modal .auth-toggle span:hover { text-shadow: 0 0 10px var(--red); }
+        .login-modal .contact-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .login-modal .contact-buttons .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .login-modal .contact-buttons .btn-wa { border-color: var(--wa-color); color: var(--wa-color); }
+        .login-modal .contact-buttons .btn-wa:hover { background: var(--wa-color); color: #fff; }
+        .login-modal .contact-buttons .btn-tg { border-color: var(--tg-color); color: var(--tg-color); }
+        .login-modal .contact-buttons .btn-tg:hover { background: var(--tg-color); color: #fff; }
+
+        /* CHECKOUT */
+        .checkout-details {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .checkout-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .checkout-row:last-child { margin-bottom: 0; }
+        .checkout-row strong { color: white; text-align: right; }
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--green);
+            border-top: 1px dashed rgba(255, 255, 255, 0.06);
+            padding-top: 10px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .checkout-total>div { display: flex; align-items: center; gap: 6px; }
+        .strike-price {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .discount-badge {
+            background: rgba(255, 215, 0, 0.12);
+            color: var(--gold);
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            border: 1px solid var(--gold);
+            font-weight: 700;
+        }
+        .coupon-wrapper { margin-bottom: 14px; }
+        .coupon-header {
+            margin-bottom: 5px;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .coupon-box {
+            display: flex;
+            gap: 6px;
+            align-items: stretch;
+        }
+        .coupon-box input {
+            flex: 1;
+            text-transform: uppercase;
+            padding: 0 12px;
+            height: 36px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed rgba(255, 0, 64, 0.2);
+            border-radius: 6px;
+            color: white;
+            outline: none;
+            font-size: 11px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .coupon-box input:focus { border-color: var(--red); }
+        .coupon-box button {
+            width: auto;
+            height: 36px;
+            padding: 0 14px;
+            font-size: 10px;
+            white-space: nowrap;
+            background: var(--red);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: 0.3s;
+        }
+        .coupon-box button:hover { background: #cc0030; }
+        .checkout-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .checkout-actions .btn-outline {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+            background: transparent;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: 0.3s;
+            font-size: 11px;
+        }
+        .checkout-actions .btn-outline:hover {
+            border-color: var(--red);
+            color: white;
+        }
+        .checkout-actions .btn-purchase {
+            flex: 2;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--green), #00cc66);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: 0.3s;
+            font-size: 11px;
+        }
+        .checkout-actions .btn-purchase:hover { transform: scale(1.03); }
+
+        .success-icon {
+            font-size: 44px;
+            color: var(--green);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 25px rgba(0, 255, 102, 0.25));
+        }
+        .key-display-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px dashed var(--green);
+            margin-bottom: 14px;
+            word-break: break-all;
+        }
+        .key-display-box .label {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .key-display-box .key {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: 1px;
+            text-shadow: 0 0 18px rgba(0, 255, 102, 0.15);
+        }
+
+        /* TELEGRAM FAB */
+        .telegram-btn {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0088cc, #005580);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            box-shadow: 0 8px 30px rgba(0, 136, 204, 0.35);
+            cursor: pointer;
+            z-index: 999;
+            transition: 0.3s;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.06);
+        }
+        .telegram-btn:hover {
+            transform: scale(1.10) translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 136, 204, 0.45);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* FOOTER */
+        .store-footer {
+            padding: 24px 12px;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .store-footer h2 {
+            color: var(--red);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            margin-bottom: 6px;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .store-footer p {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .store-footer .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .store-footer .badge-row span {
+            border: 1px solid var(--red);
+            padding: 3px 12px;
+            border-radius: 20px;
+            color: var(--red);
+            font-size: 9px;
+            font-weight: 600;
+        }
+        .store-footer .check-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .store-footer .copy { color: #666; font-size: 9px; }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 16px;
+            color: var(--muted);
+            grid-column: 1 / -1;
+        }
+        .empty-state i {
+            font-size: 36px;
+            color: rgba(255, 0, 64, 0.15);
+            display: block;
+            margin-bottom: 10px;
+        }
+        .empty-state p { font-size: 13px; font-weight: 600; }
+
+        /* TOAST */
+        #toast-container {
+            position: fixed;
+            bottom: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 92%;
+            max-width: 380px;
+        }
+        .toast {
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 11px;
+            background: rgba(10, 12, 18, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 4px solid var(--green);
+            animation: slideUp 0.35s forwards;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.error { border-left-color: var(--red); }
+        .toast.warning { border-left-color: var(--gold); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.92); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media(max-width:480px) {
+            .grid { gap: 10px; }
+            .card-title { font-size: 11px; min-height: 24px; }
+            .video-wrapper { padding-bottom: 48%; }
+            .page-title { font-size: 15px; }
+            .loader-content { padding: 20px 16px; }
+            .logo-loader { font-size: 20px; }
+            .modal { padding: 16px; }
+            .header-left .logo { font-size: 15px; }
+            .header-left .tagline { font-size: 7px; }
+            .balance-badge-nav { font-size: 10px; padding: 3px 8px; }
+            .menu-btn { font-size: 18px; }
+            .price { font-size: 14px; }
+            .btn-card { font-size: 9px; padding: 5px 8px; }
+            .plan-select { font-size: 9px; height: 26px; }
+            .login-modal .modal { padding: 20px; }
+        }
+        @media(min-width:481px) and (max-width:768px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+        @media(min-width:769px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+        @media(min-width:1200px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="logo-loader">TOXIMODFF</div>
+            <div class="loader-ring"></div>
+            <div class="loader-text">INITIALIZING...</div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay login-modal" id="loginModal">
+        <div class="modal">
+            <div class="modal-header" style="border-bottom:none; padding-bottom:0;">
+                <h2 style="margin:0 auto;">TOXI<span>MODFF</span></h2>
+                <button class="modal-close" onclick="closeLoginModal()" style="font-size:28px;">×</button>
+            </div>
+            <div class="sub-text">Login to purchase premium panels</div>
+
+            <div id="login-form">
+                <div class="input-group">
+                    <input id="login-email" class="form-input" placeholder="Email Address" type="email" style="margin-bottom:12px;"/>
+                </div>
+                <div class="input-group">
+                    <input id="login-pass" class="form-input" placeholder="Password" type="password" style="margin-bottom:12px;"/>
+                </div>
+                <button class="btn-login-primary" id="btn-login" style="margin-bottom:12px;"><i class="fas fa-sign-in-alt"></i> Secure Login</button>
+                
+                <div style="text-align:center; color:var(--muted); font-size:12px; margin:8px 0;">or</div>
+                
+                <button class="btn-google" id="btn-google-login">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 0 0 0 24c0 3.77.87 7.35 2.56 10.56l7.97-5.97z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 5.97C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Continue with Google
+                </button>
+
+                <p class="auth-toggle">New user? <span id="go-to-signup">Create Account</span></p>
+            </div>
+
+            <div id="signup-form" style="display:none;">
+                <div class="input-group">
+                    <input id="signup-email" class="form-input" placeholder="Email Address" type="email" style="margin-bottom:12px;"/>
+                </div>
+                <div class="input-group">
+                    <input id="signup-pass" class="form-input" placeholder="Password (Min 6 chars)" type="password" style="margin-bottom:12px;"/>
+                </div>
+                <button class="btn-login-primary" id="btn-signup" style="margin-bottom:12px;"><i class="fas fa-user-plus"></i> Sign Up</button>
+                <p class="auth-toggle">Already registered? <span id="go-to-login">Login here</span></p>
+            </div>
+
+            <div class="contact-buttons">
+                <a class="btn btn-wa" href="#" id="auth-wa-link" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a class="btn btn-tg" href="#" id="auth-tg-link" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app">
+        <header>
+            <div class="header-left">
+                <img src="logo.png" class="header-logo" id="site-logo" alt="Logo" onerror="this.style.display='none'">
+                <div>
+                    <div class="logo" id="site-name">TOXI<span class="gold">MODFF</span></div>
+                    <div class="tagline">ELITE PREMIUM PANEL</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="balance-badge-nav"><i class="fas fa-wallet"></i> ৳<span id="nav-balance">0.00</span></div>
+                <button class="menu-btn" id="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+            <div class="dropdown" id="dropdown-menu">
+                <div class="dropdown-item" onclick="navigate('home')"><i class="fas fa-th-large"></i> Dashboard</div>
+                <div class="dropdown-item" onclick="navigate('add-money')"><i class="fas fa-plus-circle"></i> Add Funds</div>
+                <div class="dropdown-item" onclick="navigate('history')"><i class="fas fa-key"></i> My Keys</div>
+                <div class="dropdown-item" onclick="navigate('profile')"><i class="fas fa-user-astronaut"></i> Profile</div>
+                <div class="dropdown-item logout-item" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </div>
+        </header>
+
+        <!-- HOME -->
+        <div class="page-content active" id="page-home">
+            <div class="page-header">
+                <h2 class="page-title">Premium <span class="red">Store</span></h2>
+                <div class="search-container">
+                    <input id="search-input" placeholder="Search panels..." type="text">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-spinner search-loader" id="search-loader"></i>
+                </div>
+            </div>
+
+            <div class="grid" id="panels-container"></div>
+
+            <div class="empty-state hidden" id="search-empty">
+                <i class="fas fa-search-minus"></i>
+                <p>No Panel Found</p>
+                <button class="btn btn-ok" onclick="document.getElementById('search-input').value='';document.getElementById('search-input').dispatchEvent(new Event('input'));" style="margin-top:12px;padding:8px 20px;font-size:11px;">Clear Search</button>
+            </div>
+
+            <div class="store-footer">
+                <h2>TOXIMODFF STORE</h2>
+                <p>Best Trusted Online Free Fire Panel Store. Buy 100% Genuine Panels.</p>
+                <div class="badge-row">
+                    <span>Safe Payment</span>
+                    <span>Secure Checkout</span>
+                    <span>248k+ Users</span>
+                </div>
+                <div class="check-row">
+                    <span>✔ Fast Delivery</span>
+                    <span>✔ Instant Service</span>
+                    <span>✔ Trusted Seller</span>
+                </div>
+                <p class="copy">Terms &amp; Conditions | Privacy Policy<br>© 2026-2031 TOXIMODFF. All rights reserved.</p>
+            </div>
+        </div>
+
+        <!-- ADD MONEY -->
+        <div class="page-content" id="page-add-money">
+            <div class="page-header"><h2 class="page-title">Add <span class="gold">Funds</span></h2></div>
+            <div class="payment-settings-card">
+                <div class="section-title"><i class="fas fa-credit-card" style="color:#e2136e;margin-right:6px;"></i> Payment Method</div>
+                <div class="section-sub">How to buy with bKash?</div>
+
+                <div class="bkash-number-box" onclick="copyToClipboard('bkash-number-display','bKash Number')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span class="num"><span id="bkash-number-display">01609146392</span></span>
+                    <i class="fas fa-copy" style="font-size:14px;opacity:0.4;"></i>
+                </div>
+
+                <div class="payment-methods-grid">
+                    <div class="payment-method-btn active" id="pm-bkash">
+                        <span class="icon-bkash">bKash</span>
+                        <span>Pay with bKash</span>
+                    </div>
+                    <div class="payment-method-btn" id="pm-binance">
+                        <span class="icon-binance">₿</span>
+                        <span>Binance Pay</span>
+                    </div>
+                </div>
+
+                <div class="pending-status-box">
+                    <i class="fas fa-clock"></i>
+                    <span id="pending-status-text">Your transaction is being checked.</span>
+                </div>
+
+                <div class="input-group"><input id="add-amount" placeholder="Amount Sent (৳)" type="number"></div>
+                <div class="input-group"><input id="add-utr" placeholder="12 Digit UTR / Transaction ID" type="text"></div>
+                <div class="input-group"><input id="add-phone" placeholder="Your Phone Number" type="tel"></div>
+
+                <button class="btn-bkash" id="btn-submit-payment"><i class="fas fa-paper-plane"></i> Submit Request</button>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="page-content" id="page-profile">
+            <div class="page-header"><h2 class="page-title">Account <span class="red">Details</span></h2></div>
+            <div class="profile-card">
+                <div class="profile-stat"><span class="label"><i class="fas fa-envelope"></i> Email</span><span class="value" id="prof-email">...</span></div>
+                <div class="profile-stat"><span class="label"><i class="fas fa-wallet"></i> Balance</span><span class="value green">৳ <span id="prof-bal">0.00</span></span></div>
+                <div class="profile-stat"><span class="label"><i class="fas fa-shopping-cart"></i> Purchases</span><span class="value" id="prof-purchases">0</span></div>
+                <div class="profile-stat"><span class="label"><i class="fas fa-chart-line"></i> Total Spent</span><span class="value cyan">৳ <span id="prof-spent">0.00</span></span></div>
+                <div class="profile-stat"><span class="label"><i class="fas fa-calendar-alt"></i> Joined</span><span class="value" id="prof-date">...</span></div>
+            </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="page-content" id="page-history">
+            <div class="page-header"><h2 class="page-title">My <span class="gold">Keys</span></h2></div>
+            <div class="history-list" id="history-container"></div>
+        </div>
+
+        <a class="telegram-btn" href="#" id="global-telegram-btn" target="_blank" style="display:flex;">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="modal-checkout">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart" style="color:var(--red);"></i> Checkout</h3>
+                <button class="modal-close" onclick="closeModal('modal-checkout')">×</button>
+            </div>
+            <div class="checkout-details">
+                <div class="checkout-row"><span>Item:</span><strong id="chk-panel-name">Panel</strong></div>
+                <div class="checkout-row"><span>Plan:</span><strong id="chk-plan-label" style="color:var(--gold);">Plan</strong></div>
+                <div class="checkout-row"><span>Price:</span><strong>৳<span id="chk-orig-price">0.00</span></strong></div>
+                <div class="checkout-total">
+                    <span>To Pay:</span>
+                    <div>
+                        <span id="chk-strike-price" class="strike-price hidden">৳0.00</span>
+                        <span>৳<span id="chk-final-price">0.00</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="coupon-wrapper">
+                <div class="coupon-header">
+                    <span>Promo Code?</span>
+                    <span id="chk-discount-badge" class="discount-badge hidden">0% OFF</span>
+                </div>
+                <div class="coupon-box">
+                    <input type="text" id="chk-coupon-input" placeholder="Enter Code">
+                    <button onclick="applyCouponUI()">APPLY</button>
+                </div>
+            </div>
+            <div class="checkout-actions">
+                <button class="btn-outline" onclick="closeModal('modal-checkout')">CANCEL</button>
+                <button class="btn-purchase" id="btn-confirm-pay" onclick="executePurchase()">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="modal-success">
+        <div class="modal" style="text-align:center;">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2 style="color:white;margin-bottom:4px;font-weight:800;font-size:17px;">PURCHASE SUCCESS!</h2>
+            <p style="color:var(--muted);font-size:12px;margin-bottom:14px;">Your premium license key is ready.</p>
+            <div class="key-display-box">
+                <span class="label">License Key</span>
+                <span class="key" id="modal-key-display">XXXXXX</span>
+            </div>
+            <button class="btn-purchase" id="modal-btn-access" style="width:100%;padding:10px;font-size:11px;margin-bottom:8px;"><i class="fas fa-download"></i> ACCESS TOOL</button>
+            <div style="display:flex;gap:6px;">
+                <button class="btn-outline" onclick="copyToClipboard('modal-key-display','License Key')" style="flex:1;padding:8px;border:1px solid var(--green);color:var(--green);background:transparent;border-radius:6px;cursor:pointer;font-weight:600;font-family:'Hind Siliguri',sans-serif;font-size:10px;"><i class="fas fa-copy"></i> COPY</button>
+                <button class="btn-outline" onclick="closeModal('modal-success')" style="flex:1;padding:8px;border:1px solid rgba(255,255,255,0.1);color:var(--muted);background:transparent;border-radius:6px;cursor:pointer;font-weight:600;font-family:'Hind Siliguri',sans-serif;font-size:10px;">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup }
+        from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getDatabase, ref, set, get, onValue, push, runTransaction, serverTimestamp, update, remove }
+        from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // ─── FIREBASE CONFIG ───
+        const firebaseConfig = {
+            apiKey: "AIzaSyAsdW0teQrKjqw1WsC5HgQvwwzUoup8-M4",
+            authDomain: "toximodshop.firebaseapp.com",
+            databaseURL: "https://toximodshop-default-rtdb.firebaseio.com",
+            projectId: "toximodshop",
+            storageBucket: "toximodshop.firebasestorage.app",
+            messagingSenderId: "172470941701",
+            appId: "1:172470941701:web:906e87f80f2c0aca59046c",
+            measurementId: "G-T6FXNNLPEF"
+        };
+
+        let app, auth, db;
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getDatabase(app);
+            console.log("🔥 Firebase connected!");
+        } catch (e) {
+            console.error("Firebase Init Error:", e);
+            alert("Database connection failed. Please check configuration.");
+        }
+
+        let currentUser = null;
+        let userData = { balance: 0 };
+        let paymentSettings = { upiId: "01609146392" };
+        let licensesCache = {};
+        let panelsCache = {};
+        let couponsCache = {};
+        let supportLinks = {};
+
+        // ─── UI HELPERS ───
+        window.closeModal = (id) => { document.getElementById(id).classList.remove('show'); };
+        window.openModal = (id) => { document.getElementById(id).classList.add('show'); };
+
+        window.openLoginModal = () => { document.getElementById('loginModal').classList.add('show'); };
+        window.closeLoginModal = () => { document.getElementById('loginModal').classList.remove('show'); };
+
+        function createToastContainer() {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                document.body.appendChild(container);
+            }
+            return container;
+        }
+
+        window.showToast = (msg, type = 'success') => {
+            const container = createToastContainer();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            let icon = type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-check-circle';
+            toast.innerHTML = `<i class="fas ${icon}"></i> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        };
+
+        window.copyToClipboard = (elementId, itemName) => {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`${itemName} copied!`);
+            }).catch(() => {
+                const range = document.createRange();
+                range.selectNode(el);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                showToast(`${itemName} copied!`);
+            });
+        };
+
+        function extractYouTubeID(url) {
+            if (!url) return null;
+            url = String(url).trim();
+            if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+            const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // ─── LOADER HIDE ───
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hide');
+        }, 1500);
+
+        // ─── AUTH TOGGLES ───
+        document.addEventListener('DOMContentLoaded', function() {
+            const goToSignup = document.getElementById('go-to-signup');
+            const goToLogin = document.getElementById('go-to-login');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            if (goToSignup) {
+                goToSignup.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    loginForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                });
+            }
+
+            if (goToLogin) {
+                goToLogin.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    signupForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                });
+            }
+        });
+
+        // ─── SUPPORT LINKS ───
+        function loadSupportLinks() {
+            onValue(ref(db, 'support_links'), (snap) => {
+                const data = snap.val() || {};
+                supportLinks = data;
+                
+                const waLink = data.whatsapp || '#';
+                document.querySelectorAll('#auth-wa-link').forEach(el => el.href = waLink);
+                
+                const tgLogin = data.telegram_login || '#';
+                document.querySelectorAll('#auth-tg-link').forEach(el => el.href = tgLogin);
+                
+                const tgDash = data.telegram_dashboard || '#';
+                const globalBtn = document.getElementById('global-telegram-btn');
+                if (globalBtn) {
+                    globalBtn.href = tgDash;
+                    globalBtn.style.display = tgDash === '#' ? 'none' : 'flex';
+                }
+            });
+        }
+
+        // ─── AUTH ───
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('main-app').style.display = 'block';
+                closeLoginModal();
+                initUserData();
+                fetchPaymentSettings();
+                fetchPanels();
+                loadCoupons();
+                navigate('home');
+                fetchLicensesForAllPanels();
+                
+                const menuBtn = document.getElementById('menu-toggle');
+                menuBtn.innerHTML = '<i class="fas fa-user-circle"></i>';
+            } else {
+                currentUser = null;
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('nav-balance').innerText = '0.00';
+                document.getElementById('prof-email').innerText = 'Not Logged In';
+                document.getElementById('prof-bal').innerText = '0.00';
+                
+                const menuBtn = document.getElementById('menu-toggle');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                fetchPanels();
+            }
+        });
+
+        // ─── LOGIN FUNCTIONS ───
+        document.getElementById('btn-login').onclick = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            if (!email || !pass) return showToast("Enter email and password", "error");
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                showToast("Welcome back!");
+                closeLoginModal();
+            } catch (error) { showToast("Invalid Credentials", "error"); }
+        };
+
+        document.getElementById('btn-signup').onclick = async () => {
+            const email = document.getElementById('signup-email').value.trim();
+            const pass = document.getElementById('signup-pass').value;
+            if (!email || pass.length < 6) return showToast("Invalid email or password", "error");
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                await set(ref(db, `users/${cred.user.uid}`), { email, balance: 0, createdAt: serverTimestamp() });
+                showToast("Account Created!");
+                closeLoginModal();
+            } catch (error) { showToast(error.message, "error"); }
+        };
+
+        // ─── GOOGLE SIGN-IN ───
+        document.getElementById('btn-google-login').onclick = async () => {
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                
+                const userRef = ref(db, `users/${user.uid}`);
+                const snap = await get(userRef);
+                if (!snap.exists()) {
+                    await set(userRef, { 
+                        email: user.email, 
+                        balance: 0, 
+                        createdAt: serverTimestamp() 
+                    });
+                }
+                showToast("Google Login Successful!");
+                closeLoginModal();
+            } catch (error) {
+                console.error("Google Login Error:", error);
+                showToast("Google Login Failed. Try again.", "error");
+            }
+        };
+
+        document.getElementById('btn-logout').onclick = async () => {
+            try { await signOut(auth); showToast("Logged out"); } catch (e) { console.error(e); }
+        };
+
+        // ─── USER DATA ───
+        function initUserData() {
+            onValue(ref(db, `users/${currentUser.uid}`), (snapshot) => {
+                if (snapshot.exists()) {
+                    userData = snapshot.val();
+                    const bal = parseFloat(userData.balance || 0).toFixed(2);
+                    document.getElementById('nav-balance').innerText = bal;
+                    document.getElementById('prof-bal').innerText = bal;
+                    document.getElementById('prof-email').innerText = userData.email;
+                    if (userData.createdAt) {
+                        const date = new Date(userData.createdAt).toLocaleDateString();
+                        document.getElementById('prof-date').innerText = date;
+                    }
+                }
+            });
+        }
+
+        // ─── NAVIGATION ───
+        window.navigate = (pageId) => {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            document.getElementById('dropdown-menu').classList.remove('active');
+            if (pageId === 'home') document.getElementById('search-input').value = '';
+            if (pageId === 'history' && currentUser) fetchHistory();
+            if (pageId === 'profile' && currentUser) fetchProfileStats();
+            window.scrollTo(0, 0);
+        };
+
+        document.getElementById('menu-toggle').onclick = () => {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            document.getElementById('dropdown-menu').classList.toggle('active');
+        };
+
+        // ─── PAYMENT SETTINGS ───
+        function fetchPaymentSettings() {
+            onValue(ref(db, 'settings/payment'), (snap) => {
+                if (snap.exists()) {
+                    paymentSettings = snap.val();
+                    const bkashNum = paymentSettings.bkashNumber || paymentSettings.upiId || '01609146392';
+                    document.getElementById('bkash-number-display').innerText = bkashNum;
+                    document.getElementById('pending-status-text').innerText =
+                        paymentSettings.pendingMessage || 'Your transaction is being checked.';
+                }
+            });
+        }
+
+        // ─── FETCH LICENSES ───
+        function fetchLicensesForAllPanels() {
+            onValue(ref(db, 'licenses'), (snapshot) => {
+                if (snapshot.exists()) {
+                    licensesCache = snapshot.val();
+                } else {
+                    licensesCache = {};
+                }
+                fetchPanels();
+            });
+        }
+
+        // ─── COUPON SYSTEM ───
+        function loadCoupons() {
+            onValue(ref(db, 'coupons'), (snapshot) => {
+                if (snapshot.exists()) {
+                    couponsCache = snapshot.val();
+                } else {
+                    couponsCache = {};
+                }
+            });
+        }
+
+        // ─── FETCH PANELS ───
+        function fetchPanels() {
+            onValue(ref(db, 'panels'), (snapshot) => {
+                if (snapshot.exists()) {
+                    panelsCache = snapshot.val();
+                } else {
+                    panelsCache = {};
+                }
+                const container = document.getElementById('panels-container');
+                container.innerHTML = '';
+                if (!snapshot.exists()) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><p>No premium panels available.</p></div>`;
+                    return;
+                }
+                snapshot.forEach((childSnapshot) => {
+                    const panelId = childSnapshot.key;
+                    const p = childSnapshot.val();
+                    if (!p || p.status !== 'active') return;
+
+                    // ─── লাইসেন্স স্টক (প্রতিটি প্ল্যান আলাদা) ───
+                    let planStock = {};
+                    if (p.plans && Object.keys(p.plans).length > 0) {
+                        Object.keys(p.plans).forEach(planKey => {
+                            const duration = p.plans[planKey].duration || 1;
+                            let count = 0;
+                            if (licensesCache && licensesCache[panelId]) {
+                                const panelLicenses = licensesCache[panelId];
+                                Object.keys(panelLicenses).forEach(key => {
+                                    const lic = panelLicenses[key];
+                                    if (lic.status === 'available' && (lic.duration || 1) === duration) {
+                                        count++;
+                                    }
+                                });
+                            }
+                            planStock[planKey] = count;
+                        });
+                    }
+
+                    let descText = p.description || 'Premium tool';
+                    let featuresArr = descText.split(/\n|-/).filter(f => f.trim().length > 0);
+                    let featuresHtml = featuresArr.map(f =>
+                        `<span class="tag">${f.trim()}</span>`
+                    ).join('');
+
+                    let lowestPrice = Infinity;
+                    let hasPlans = false;
+                    if (p.plans && Object.keys(p.plans).length > 0) {
+                        hasPlans = true;
+                        Object.values(p.plans).forEach(pl => {
+                            if (pl.price && pl.price < lowestPrice) lowestPrice = pl.price;
+                        });
+                    }
+                    const displayPrice = hasPlans ? lowestPrice : 0;
+
+                    let plansHtml = '';
+                    let totalStock = 0;
+                    if (hasPlans) {
+                        const sortedPlans = Object.entries(p.plans).sort((a, b) => a[1].price - b[1].price);
+                        plansHtml = `<select class="plan-select" id="plan-${panelId}">`;
+                        sortedPlans.forEach(([planKey, planData]) => {
+                            let labelText = planData.label || `${planData.days} Days`;
+                            const stock = planStock[planKey] || 0;
+                            totalStock += stock;
+                            plansHtml +=
+                                `<option value='${JSON.stringify({key:planKey,label:labelText,price:planData.price, duration: planData.duration || 1})}'>${labelText} - ৳${planData.price} (Stock: ${stock})</option>`;
+                        });
+                        plansHtml += `</select>`;
+                    } else {
+                        plansHtml = `<p style="color:var(--red);font-size:10px;text-align:center;margin:4px 0;">No plans</p>`;
+                    }
+
+                    // 🔥 FIXED: ফাইল লিংক - Admin Panel থেকে আসা লিংক ব্যবহার করবে
+                    const fileLink = p.link && p.link.trim() !== '' ? p.link : '#';
+                    const feedbackLink = p.feedback && p.feedback.trim() !== '' ? p.feedback : '#';
+                    
+                    let updateLink = fileLink !== '#' ? `window.open('${fileLink}', '_blank')` : "showToast('File link not available', 'warning')";
+                    let feedbackBtn = feedbackLink !== '#' 
+                        ? `<button class="btn-card btn-info" onclick="window.open('${feedbackLink}', '_blank')" style="flex:1;padding:5px 8px;font-size:9px;"><i class="fas fa-star"></i> FEEDBACK</button>` 
+                        : '';
+
+                    const ytID = extractYouTubeID(p.youtube);
+                    let videoRenderHtml = ytID ?
+                        `<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${ytID}?autoplay=1&mute=1&rel=0&modestbranding=1" allowfullscreen></iframe></div>` :
+                        `<div class="video-wrapper"><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:rgba(0,0,0,0.5);"><i class="fas fa-video-slash" style="font-size:20px;color:var(--red);margin-bottom:4px;"></i><span style="color:var(--muted);font-size:9px;">No Video</span></div></div>`;
+
+                    const badgeHtml = p.featured ? `<span class="card-badge"><i class="fas fa-crown"></i> FEATURED</span>` : '';
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.setAttribute('data-search', `${p.name.toLowerCase()} ${descText.toLowerCase()}`);
+
+                    // BUY NOW button
+                    const buyBtn = currentUser 
+                        ? `<button class="btn-card btn-buy" onclick="handlePurchaseClick('${panelId}','${p.name.replace(/'/g,"\\'")}','${fileLink}')"><i class="fas fa-shopping-cart"></i> BUY NOW</button>`
+                        : `<button class="btn-card btn-buy login-needed" onclick="openLoginModal()"><i class="fas fa-lock"></i> LOGIN TO BUY</button>`;
+
+                    card.innerHTML = `
+                        ${badgeHtml}
+                        <div class="card-top"><i class="fas fa-robot"></i> ${p.name}</div>
+                        ${videoRenderHtml}
+                        <div class="card-body">
+                            <div class="card-title">${p.name}</div>
+                            <div class="tags">${featuresHtml}</div>
+                            <div class="price">৳${displayPrice.toFixed(2)} <span class="stock-badge">| Total: ${totalStock}</span></div>
+                            ${plansHtml}
+                            <div class="card-btns">
+                                <div class="btn-row">
+                                    <button class="btn-card btn-download" onclick="${updateLink}" style="flex:1;"><i class="fas fa-download"></i> DOWNLOAD</button>
+                                    ${feedbackBtn}
+                                </div>
+                                ${buyBtn}
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                document.getElementById('search-input').dispatchEvent(new Event('input'));
+            });
+        }
+
+        // ─── SEARCH ───
+        let searchTimeout;
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const loader = document.getElementById('search-loader');
+            loader.style.display = 'block';
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const term = e.target.value.toLowerCase().trim();
+                const cards = document.querySelectorAll('.card');
+                let visibleCount = 0;
+                cards.forEach(card => {
+                    const searchData = card.getAttribute('data-search');
+                    if (searchData && searchData.includes(term)) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                const emptyState = document.getElementById('search-empty');
+                if (visibleCount === 0 && cards.length > 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
+                loader.style.display = 'none';
+            }, 300);
+        });
+
+        // ─── CHECKOUT ───
+        window.currentCheckout = {};
+        window.appliedCoupon = null;
+
+        window.handlePurchaseClick = (panelId, panelName, link) => {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            const selectEl = document.getElementById(`plan-${panelId}`);
+            if (!selectEl) return showToast('No plans available', 'error');
+            const planData = JSON.parse(selectEl.value);
+
+            // Check stock for this specific plan
+            const duration = planData.duration || 1;
+            let availableCount = 0;
+            if (licensesCache && licensesCache[panelId]) {
+                const panelLicenses = licensesCache[panelId];
+                Object.keys(panelLicenses).forEach(key => {
+                    const lic = panelLicenses[key];
+                    if (lic.status === 'available' && (lic.duration || 1) === duration) {
+                        availableCount++;
+                    }
+                });
+            }
+
+            if (availableCount === 0) {
+                return showToast('❌ No stock available for this plan!', 'error');
+            }
+
+            window.currentCheckout = {
+                panelId: panelId,
+                panelName: panelName,
+                link: link || 'https://t.me/toximod434',
+                planKey: planData.key,
+                label: planData.label,
+                originalPrice: parseFloat(planData.price),
+                finalPrice: parseFloat(planData.price),
+                duration: duration
+            };
+            window.appliedCoupon = null;
+            document.getElementById('chk-panel-name').innerText = panelName;
+            document.getElementById('chk-plan-label').innerText = planData.label;
+            document.getElementById('chk-orig-price').innerText = planData.price.toFixed(2);
+            document.getElementById('chk-final-price').innerText = planData.price.toFixed(2);
+            document.getElementById('chk-coupon-input').value = '';
+            document.getElementById('chk-strike-price').classList.add('hidden');
+            document.getElementById('chk-discount-badge').classList.add('hidden');
+            openModal('modal-checkout');
+        };
+
+        window.applyCouponUI = () => {
+            const code = document.getElementById('chk-coupon-input').value.trim().toUpperCase();
+            if (!code) {
+                showToast('Please enter a coupon code', 'warning');
+                return;
+            }
+
+            const price = window.currentCheckout.originalPrice;
+            let coupon = null;
+
+            Object.keys(couponsCache).forEach(key => {
+                const c = couponsCache[key];
+                if (c.code === code && c.status !== false) {
+                    coupon = { id: key, ...c };
+                }
+            });
+
+            if (!coupon) {
+                showToast("❌ Invalid Coupon Code", "error");
+                return;
+            }
+
+            if (coupon.maxUse && (coupon.used || 0) >= coupon.maxUse) {
+                showToast("❌ Coupon Limit Reached / Expired", "error");
+                return;
+            }
+
+            const discountAmount = (price * coupon.discount) / 100;
+            const finalPrice = price - discountAmount;
+
+            window.appliedCoupon = coupon;
+            window.currentCheckout.finalPrice = finalPrice;
+
+            document.getElementById('chk-final-price').innerText = finalPrice.toFixed(2);
+            document.getElementById('chk-strike-price').innerText = '৳' + price.toFixed(2);
+            document.getElementById('chk-strike-price').classList.remove('hidden');
+            document.getElementById('chk-discount-badge').innerText = coupon.discount + '% OFF';
+            document.getElementById('chk-discount-badge').classList.remove('hidden');
+            
+            showToast(`✅ Coupon applied! ${coupon.discount}% OFF`, "success");
+        };
+
+        window.executePurchase = async () => {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            const checkout = window.currentCheckout;
+            const priceToPay = checkout.finalPrice;
+            const btn = document.getElementById('btn-confirm-pay');
+
+            if (userData.balance < priceToPay) {
+                showToast(`❌ Insufficient balance. Need ৳${priceToPay.toFixed(2)}`, "error");
+                return;
+            }
+
+            // Find available license for this specific duration
+            let availableLicenseKey = null;
+            let availableLicenseId = null;
+            if (licensesCache && licensesCache[checkout.panelId]) {
+                const panelLicenses = licensesCache[checkout.panelId];
+                for (let key in panelLicenses) {
+                    const lic = panelLicenses[key];
+                    if (lic.status === 'available' && (lic.duration || 1) === checkout.duration) {
+                        availableLicenseKey = lic.licenseKey;
+                        availableLicenseId = key;
+                        break;
+                    }
+                }
+                // If no specific duration match, try any available
+                if (!availableLicenseKey) {
+                    for (let key in panelLicenses) {
+                        const lic = panelLicenses[key];
+                        if (lic.status === 'available') {
+                            availableLicenseKey = lic.licenseKey;
+                            availableLicenseId = key;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (!availableLicenseKey || !availableLicenseId) {
+                showToast('❌ No stock available! Please try again later.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            const userBalRef = ref(db, `users/${currentUser.uid}/balance`);
+
+            try {
+                const transactionResult = await runTransaction(userBalRef, (currentBalance) => {
+                    if (currentBalance === null) return 0;
+                    if (currentBalance >= priceToPay) return currentBalance - priceToPay;
+                    return undefined;
+                });
+
+                if (transactionResult.committed) {
+                    await update(ref(db, `licenses/${checkout.panelId}/${availableLicenseId}`), {
+                        status: 'sold',
+                        soldTo: currentUser.uid,
+                        soldAt: serverTimestamp()
+                    });
+
+                    const purchaseRef = push(ref(db, `purchases/${currentUser.uid}`));
+                    await set(purchaseRef, {
+                        panelId: checkout.panelId,
+                        panelName: checkout.panelName,
+                        plan: checkout.planKey,
+                        label: checkout.label,
+                        price: priceToPay,
+                        key: availableLicenseKey,
+                        link: checkout.link || 'https://t.me/toximod434',
+                        date: new Date().toISOString()
+                    });
+
+                    if (window.appliedCoupon) {
+                        const couponRef = ref(db, `coupons/${window.appliedCoupon.id}`);
+                        await update(couponRef, {
+                            used: (window.appliedCoupon.used || 0) + 1
+                        });
+                    }
+
+                    closeModal('modal-checkout');
+                    document.getElementById('modal-key-display').innerText = availableLicenseKey;
+                    const accessBtn = document.getElementById('modal-btn-access');
+                    accessBtn.onclick = () => window.open(checkout.link || 'https://t.me/toximod434', '_blank');
+                    openModal('modal-success');
+                    
+                    fetchLicensesForAllPanels();
+                    showToast("✅ Purchase Successful! Key delivered.", "success");
+                } else {
+                    showToast("❌ Transaction failed. Insufficient funds.", "error");
+                }
+            } catch (error) {
+                console.error(error);
+                showToast("❌ System Error. Try again.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'CONFIRM';
+            }
+        };
+
+        // ─── ADD MONEY ───
+        document.getElementById('btn-submit-payment').onclick = async () => {
+            if (!currentUser) {
+                openLoginModal();
+                return;
+            }
+            
+            const amt = document.getElementById('add-amount').value;
+            const utr = document.getElementById('add-utr').value.trim();
+            const phone = document.getElementById('add-phone').value.trim();
+            const btn = document.getElementById('btn-submit-payment');
+            if (!amt || amt <= 0) return showToast("Enter a valid amount", "error");
+            if (!utr || utr.length < 8) return showToast("Enter a valid UTR", "error");
+            if (!phone || phone.length < 10) return showToast("Enter a valid phone", "error");
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            try {
+                const payRef = push(ref(db, 'payments'));
+                await set(payRef, {
+                    uid: currentUser.uid,
+                    email: currentUser.email,
+                    amount: parseFloat(amt),
+                    utr: utr,
+                    phone: phone,
+                    status: "pending",
+                    timestamp: serverTimestamp()
+                });
+                showToast("Payment Submitted! Awaiting Admin Approval.");
+                document.getElementById('add-amount').value = '';
+                document.getElementById('add-utr').value = '';
+                document.getElementById('add-phone').value = '';
+            } catch (e) {
+                showToast("Error submitting request", "error");
+            } finally {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Request';
+                btn.disabled = false;
+            }
+        };
+
+        // ─── HISTORY ───
+        function fetchHistory() {
+            get(ref(db, `purchases/${currentUser.uid}`)).then((snapshot) => {
+                const container = document.getElementById('history-container');
+                container.innerHTML = '';
+                if (!snapshot.exists()) {
+                    container.innerHTML =
+                        `<div class="empty-state"><i class="fas fa-key"></i><p>No keys purchased yet.</p></div>`;
+                } else {
+                    let items = [];
+                    snapshot.forEach(child => items.push({ id: child.key, ...child.val() }));
+                    items.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    items.forEach(p => {
+                        const dateStr = new Date(p.date).toLocaleString();
+                        const displayLabel = p.label || 'Premium Access';
+                        const card = document.createElement('div');
+                        card.className = 'history-card';
+                        const fileLink = p.link || 'https://t.me/toximod434';
+                        card.innerHTML = `
+                            <div class="hist-header">
+                                <div class="hist-details">
+                                    <h4>${p.panelName}</h4>
+                                    <p><i class="fas fa-tag"></i> ${displayLabel} | ${dateStr}</p>
+                                </div>
+                                <div class="hist-price">৳${p.price.toFixed(2)}</div>
+                            </div>
+                            <div class="key-box">
+                                <span class="key-text" id="hist-key-${p.id}">${p.key}</span>
+                                <button class="btn-copy" onclick="copyToClipboard('hist-key-${p.id}','License Key')"><i class="fas fa-copy"></i> COPY</button>
+                            </div>
+                            <button class="btn-card btn-download" style="width:100%;padding:6px;font-size:10px;border-radius:5px;" onclick="window.open('${fileLink}','_blank')"><i class="fas fa-download"></i> ACCESS FILES</button>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            }).catch(() => { showToast("Failed to load history", "error"); });
+        }
+
+        // ─── PROFILE STATS ───
+        function fetchProfileStats() {
+            get(ref(db, `purchases/${currentUser.uid}`)).then((snapshot) => {
+                let count = 0,
+                    totalSpent = 0;
+                if (snapshot.exists()) {
+                    snapshot.forEach(child => {
+                        count++;
+                        totalSpent += parseFloat(child.val().price || 0);
+                    });
+                }
+                document.getElementById('prof-purchases').innerText = count;
+                document.getElementById('prof-spent').innerText = totalSpent.toFixed(2);
+            });
+        }
+
+        // ─── BRANDING ───
+        function initBranding() {
+            onValue(ref(db, 'settings/branding'), (snap) => {
+                const data = snap.val();
+                if (!data) {
+                    document.getElementById('site-name').innerHTML = "TOXI<span class='gold'>MODFF</span>";
+                    document.title = "TOXIMODFF | Premium";
+                    return;
+                }
+                if (data.name) {
+                    document.getElementById('site-name').innerHTML = data.name;
+                    document.title = data.name + " | Premium";
+                }
+                if (data.logo && data.logo.length > 5) {
+                    const logo = document.getElementById('site-logo');
+                    logo.src = data.logo;
+                    logo.style.display = 'block';
+                }
+            });
+        }
+        initBranding();
+
+        // ─── PAYMENT METHOD TOGGLE ───
+        document.getElementById('pm-bkash').onclick = function() {
+            document.querySelectorAll('.payment-method-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('bkash-number-display').innerText = paymentSettings.bkashNumber || '01609146392';
+        };
+        document.getElementById('pm-binance').onclick = function() {
+            document.querySelectorAll('.payment-method-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('bkash-number-display').innerText = 'USDT: 0x... (Admin)';
+        };
+
+        // ─── INIT CONTACT LINKS ───
+        loadSupportLinks();
+
+        console.log("🔥 TOXIMODFF v1.0 — Fully Fixed with Working File Links");
+    </script>
+</body>
+</html>
